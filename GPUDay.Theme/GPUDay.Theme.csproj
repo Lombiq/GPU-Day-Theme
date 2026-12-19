@@ -7,8 +7,7 @@
     <UtilitiesDirectory>$(ThemesDirectory)../Utilities/</UtilitiesDirectory>
     <LombiqHelpfulExtensionsPath>$(ThemesDirectory)../Modules/Lombiq.HelpfulExtensions/Lombiq.HelpfulExtensions/Lombiq.HelpfulExtensions.csproj</LombiqHelpfulExtensionsPath>
     <LombiqMSBuildOrchardCoreThemeSdkDirectory>$(UtilitiesDirectory)Lombiq.MSBuild.Targets/Lombiq.MSBuild.OrchardCore.Theme.Sdk/</LombiqMSBuildOrchardCoreThemeSdkDirectory>
-    <LombiqNodeJsExtensionsDirectory>$(UtilitiesDirectory)Lombiq.NodeJs.Extensions/Lombiq.NodeJs.Extensions/</LombiqNodeJsExtensionsDirectory>
-    <LombiqNodeJsExtensionsPath>$(LombiqNodeJsExtensionsDirectory)Lombiq.NodeJs.Extensions.csproj</LombiqNodeJsExtensionsPath>
+    <LombiqNodeJsExtensionsPath>$(UtilitiesDirectory)Lombiq.NodeJs.Extensions/Lombiq.NodeJs.Extensions/</LombiqNodeJsExtensionsPath>
     <LombiqHostingMediaThemePath>$(ThemesDirectory)Lombiq.Hosting.MediaTheme/Lombiq.Hosting.MediaTheme/Lombiq.Hosting.MediaTheme.csproj</LombiqHostingMediaThemePath>
     <LombiqHostingMediaThemeTargetsProps>$(ThemesDirectory)Lombiq.Hosting.MediaTheme/Lombiq.Hosting.MediaTheme.Targets/Lombiq.Hosting.MediaTheme.Targets.props</LombiqHostingMediaThemeTargetsProps>
     <LombiqHostingMediaThemeTargetsTargets>$(ThemesDirectory)Lombiq.Hosting.MediaTheme/Lombiq.Hosting.MediaTheme.Targets/Lombiq.Hosting.MediaTheme.Targets.targets</LombiqHostingMediaThemeTargetsTargets>
@@ -29,7 +28,7 @@
 
   <ItemGroup>
     <ProjectReference Condition="Exists($(LombiqHelpfulExtensionsPath))" Include="$(LombiqHelpfulExtensionsPath)" />
-    <ProjectReference Condition="Exists($(LombiqNodeJsExtensionsPath))" Include="$(LombiqNodeJsExtensionsPath)" />
+    <ProjectReference Condition="Exists($(LombiqNodeJsExtensionsPath))" Include="$(LombiqNodeJsExtensionsPath)Lombiq.NodeJs.Extensions.csproj" />
     <ProjectReference Condition="Exists($(LombiqHostingMediaThemePath))" Include="$(LombiqHostingMediaThemePath)" />
   </ItemGroup>
 
@@ -44,8 +43,8 @@
     <Content Include=".config\dotnet-tools.json" />
   </ItemGroup>
 
-  <Import Condition="Exists($(LombiqNodeJsExtensionsPath))" Project="$(LombiqNodeJsExtensionsDirectory)Lombiq.NodeJs.Extensions.props" />
-  <Import Condition="Exists($(LombiqNodeJsExtensionsPath))" Project="$(LombiqNodeJsExtensionsDirectory)Lombiq.NodeJs.Extensions.targets" />
+  <Import Condition="Exists($(LombiqNodeJsExtensionsPath))" Project="$(LombiqNodeJsExtensionsPath)Lombiq.NodeJs.Extensions.props" />
+  <Import Condition="Exists($(LombiqNodeJsExtensionsPath))" Project="$(LombiqNodeJsExtensionsPath)Lombiq.NodeJs.Extensions.targets" />
   <Import Condition="Exists($(LombiqHostingMediaThemeTargetsProps))" Project="$(LombiqHostingMediaThemeTargetsProps)" />
   <Import Condition="Exists($(LombiqHostingMediaThemeTargetsTargets))" Project="$(LombiqHostingMediaThemeTargetsTargets)" />
 
