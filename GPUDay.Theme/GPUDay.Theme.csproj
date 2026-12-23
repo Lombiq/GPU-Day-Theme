@@ -1,25 +1,22 @@
-<Project Sdk="Microsoft.NET.Sdk.Razor">
+<Project>
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
-    <DefaultItemExcludes>$(DefaultItemExcludes);.git*;node_modules\**;Deployment\**</DefaultItemExcludes>
 
     <ThemesDirectory>../../../../../</ThemesDirectory>
+    <UtilitiesDirectory>$(ThemesDirectory)../Utilities/</UtilitiesDirectory>
     <LombiqHelpfulExtensionsPath>$(ThemesDirectory)../Modules/Lombiq.HelpfulExtensions/Lombiq.HelpfulExtensions/Lombiq.HelpfulExtensions.csproj</LombiqHelpfulExtensionsPath>
-    <LombiqNodeJsExtensionsDirectory>$(ThemesDirectory)../Utilities/Lombiq.NodeJs.Extensions/Lombiq.NodeJs.Extensions/</LombiqNodeJsExtensionsDirectory>
-    <LombiqNodeJsExtensionsPath>$(LombiqNodeJsExtensionsDirectory)Lombiq.NodeJs.Extensions.csproj</LombiqNodeJsExtensionsPath>
+    <LombiqMSBuildOrchardCoreThemeSdkDirectory>$(UtilitiesDirectory)Lombiq.MSBuild.Targets/Lombiq.MSBuild.OrchardCore.Theme.Sdk/</LombiqMSBuildOrchardCoreThemeSdkDirectory>
+    <LombiqNodeJsExtensionsPath>$(UtilitiesDirectory)Lombiq.NodeJs.Extensions/Lombiq.NodeJs.Extensions/</LombiqNodeJsExtensionsPath>
     <LombiqHostingMediaThemePath>$(ThemesDirectory)Lombiq.Hosting.MediaTheme/Lombiq.Hosting.MediaTheme/Lombiq.Hosting.MediaTheme.csproj</LombiqHostingMediaThemePath>
     <LombiqHostingMediaThemeTargetsProps>$(ThemesDirectory)Lombiq.Hosting.MediaTheme/Lombiq.Hosting.MediaTheme.Targets/Lombiq.Hosting.MediaTheme.Targets.props</LombiqHostingMediaThemeTargetsProps>
     <LombiqHostingMediaThemeTargetsTargets>$(ThemesDirectory)Lombiq.Hosting.MediaTheme/Lombiq.Hosting.MediaTheme.Targets/Lombiq.Hosting.MediaTheme.Targets.targets</LombiqHostingMediaThemeTargetsTargets>
   </PropertyGroup>
 
-  <ItemGroup>
-    <FrameworkReference Include="Microsoft.AspNetCore.App" />
-  </ItemGroup>
+  <Import Condition="Exists($(LombiqMSBuildOrchardCoreThemeSdkDirectory))" Project="$(LombiqMSBuildOrchardCoreThemeSdkDirectory)Sdk/Import.props" />
+  <Import Condition="!Exists($(LombiqMSBuildOrchardCoreThemeSdkDirectory))" Project="Sdk.props" Sdk="Lombiq.MSBuild.OrchardCore.Theme.Sdk" Version="2.1.2-alpha.8.osoe-180" />
 
   <ItemGroup>
-    <PackageReference Include="OrchardCore.Theme.Targets" Version="$(OrchardCoreVersion)" />
     <PackageReference Include="OrchardCore.Media" Version="$(OrchardCoreVersion)" />
   </ItemGroup>
 
@@ -31,12 +28,12 @@
 
   <ItemGroup>
     <ProjectReference Condition="Exists($(LombiqHelpfulExtensionsPath))" Include="$(LombiqHelpfulExtensionsPath)" />
-    <ProjectReference Condition="Exists($(LombiqNodeJsExtensionsPath))" Include="$(LombiqNodeJsExtensionsPath)" />
+    <ProjectReference Condition="Exists($(LombiqNodeJsExtensionsPath))" Include="$(LombiqNodeJsExtensionsPath)Lombiq.NodeJs.Extensions.csproj" />
     <ProjectReference Condition="Exists($(LombiqHostingMediaThemePath))" Include="$(LombiqHostingMediaThemePath)" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Condition="!Exists($(LombiqHelpfulExtensionsPath))" Include="Lombiq.HelpfulExtensions" Version="12.0.0" />
+    <PackageReference Condition="!Exists($(LombiqHelpfulExtensionsPath))" Include="Lombiq.HelpfulExtensions" Version="12.0.1-alpha.1.osoe-180" />
     <PackageReference Condition="!Exists($(LombiqNodeJsExtensionsPath))" Include="Lombiq.NodeJs.Extensions" Version="3.0.1-alpha.3.nest-608" />
     <PackageReference Condition="!Exists($(LombiqHostingMediaThemePath))" Include="Lombiq.Hosting.MediaTheme" Version="9.0.1" />
     <PackageReference Condition="!Exists($(LombiqHostingMediaThemeTargetsProps))" Include="Lombiq.Hosting.MediaTheme.Targets" Version="9.0.1" />
@@ -46,9 +43,12 @@
     <Content Include=".config\dotnet-tools.json" />
   </ItemGroup>
 
-  <Import Condition="Exists($(LombiqNodeJsExtensionsPath))" Project="$(LombiqNodeJsExtensionsDirectory)Lombiq.NodeJs.Extensions.props" />
-  <Import Condition="Exists($(LombiqNodeJsExtensionsPath))" Project="$(LombiqNodeJsExtensionsDirectory)Lombiq.NodeJs.Extensions.targets" />
+  <Import Condition="Exists($(LombiqNodeJsExtensionsPath))" Project="$(LombiqNodeJsExtensionsPath)Lombiq.NodeJs.Extensions.props" />
+  <Import Condition="Exists($(LombiqNodeJsExtensionsPath))" Project="$(LombiqNodeJsExtensionsPath)Lombiq.NodeJs.Extensions.targets" />
   <Import Condition="Exists($(LombiqHostingMediaThemeTargetsProps))" Project="$(LombiqHostingMediaThemeTargetsProps)" />
   <Import Condition="Exists($(LombiqHostingMediaThemeTargetsTargets))" Project="$(LombiqHostingMediaThemeTargetsTargets)" />
+
+  <Import Condition="Exists($(LombiqMSBuildOrchardCoreThemeSdkDirectory))" Project="$(LombiqMSBuildOrchardCoreThemeSdkDirectory)Sdk/Import.targets" />
+  <Import Condition="!Exists($(LombiqMSBuildOrchardCoreThemeSdkDirectory))" Project="Sdk.targets" Sdk="Lombiq.MSBuild.OrchardCore.Theme.Sdk" Version="2.1.2-alpha.8.osoe-180" />
 
 </Project>
